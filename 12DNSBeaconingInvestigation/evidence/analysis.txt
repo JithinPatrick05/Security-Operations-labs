@@ -1,0 +1,4 @@
+DNS timing review (offline exercise)
+OPSWS014 | ReportSync.exe | sync-status.test: queries=8; mean_gap=60.00s; max_deviation=1.00s; candidate=true
+OPSWS021 | CorpHealthAgent.exe | health.corp.test: queries=8; mean_gap=60.00s; max_deviation=0.00s; candidate=true
+DNS queries with matching firewall connection within 5s: 8
