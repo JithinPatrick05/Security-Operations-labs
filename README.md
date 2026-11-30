@@ -40,6 +40,8 @@ I have hands-on blue-team capability across Microsoft Sentinel, KQL, Sysmon, Win
 | [Network Intrusion and Lateral Movement Investigation](./10NetworkLateralMovementInvestigation/) | SMB reconnaissance, privileged lateral movement, remote service execution and network containment | Wireshark, Microsoft Sentinel, Defender for Endpoint, Sysmon, Windows Security, KQL |
 | [Email Authentication and Link Triage](./11EmailAuthenticationAndLinkTriage/) | Header alignment, disguised Microsoft 365 link, offline email investigation | Python, SPF/DKIM/DMARC review, Defender XDR hunting KQL |
 
+| [DNS Beaconing and Suspicious Outbound Connections](./12DNSBeaconingInvestigation/) | DNS timing, process attribution, firewall correlation and false positive review | Python, Defender XDR hunting KQL, Wireshark filters |
+
 ### Investigation Progression
 
 The projects are designed to show the same type of activity from different analyst perspectives:
