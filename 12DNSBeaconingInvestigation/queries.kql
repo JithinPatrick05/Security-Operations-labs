@@ -1,0 +1,25 @@
+// Defender XDR advanced hunting: review periodic successful connections.
+// Adjust time range for the environment and validate the available ActionTypes.
+// This query uses network connection timestamps, not DNS query timestamps.
+DeviceNetworkEvents
+| where Timestamp > ago(1d)
+| where ActionType == "ConnectionSuccess" and RemotePort == 443
+| where isnotempty(RemoteIP) and isnotempty(InitiatingProcessFileName)
+| project Timestamp, DeviceId, DeviceName, RemoteIP, InitiatingProcessFileName, InitiatingProcessId, InitiatingProcessCreationTime
+| sort by DeviceId asc, RemoteIP asc, InitiatingProcessFileName asc, InitiatingProcessId asc, InitiatingProcessCreationTime asc, Timestamp asc
+| serialize
+| extend SameProcess = DeviceId == prev(DeviceId) and RemoteIP == prev(RemoteIP)
+    and InitiatingProcessFileName == prev(InitiatingProcessFileName)
+    and InitiatingProcessId == prev(InitiatingProcessId)
+    and InitiatingProcessCreationTime == prev(InitiatingProcessCreationTime)
+| where SameProcess
+| extend GapSeconds = datetime_diff("second", Timestamp, prev(Timestamp))
+| summarize Intervals=count(), MeanGap=avg(GapSeconds), MinGap=min(GapSeconds), MaxGap=max(GapSeconds)
+    by DeviceId, DeviceName, RemoteIP, InitiatingProcessFileName, InitiatingProcessId, InitiatingProcessCreationTime
+| where Intervals >= 5 and MeanGap between (45 .. 90) and MaxGap-MinGap <= 10
+| order by Intervals desc
+
+// Wireshark display filters for an equivalent authorised PCAP (none is included):
+// dns.qry.name == "sync-status.test"
+// ip.addr == 192.0.2.44 && tcp.port == 443
+// DNS response addresses and TCP handshakes support correlation, not payload attribution.
