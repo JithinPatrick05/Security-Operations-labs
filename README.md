@@ -39,8 +39,8 @@ I have hands-on blue-team capability across Microsoft Sentinel, KQL, Sysmon, Win
 | [Cloud Account Compromise Investigation](./09CloudAccountCompromiseInvestigation/) | Entra ID risky sign in, mailbox forwarding, tenant scoping and containment | Microsoft Sentinel, Entra ID, Microsoft 365 Audit, Python, KQL |
 | [Network Intrusion and Lateral Movement Investigation](./10NetworkLateralMovementInvestigation/) | SMB reconnaissance, privileged lateral movement, remote service execution and network containment | Wireshark, Microsoft Sentinel, Defender for Endpoint, Sysmon, Windows Security, KQL |
 | [Email Authentication and Link Triage](./11EmailAuthenticationAndLinkTriage/) | Header alignment, disguised Microsoft 365 link, offline email investigation | Python, SPF/DKIM/DMARC review, Defender XDR hunting KQL |
-
 | [DNS Beaconing and Suspicious Outbound Connections](./12DNSBeaconingInvestigation/) | DNS timing, process attribution, firewall correlation and false positive review | Python, Defender XDR hunting KQL, Wireshark filters |
+| [Cloud Privilege Change Investigation](./13CloudPrivilegeChangeInvestigation/) | Unexpected Global Administrator grants, scoped approval checks and sign-in correlation | Entra ID, Sentinel KQL, Python |
 
 ### Investigation Progression
 
