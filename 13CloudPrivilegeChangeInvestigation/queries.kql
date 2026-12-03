@@ -1,0 +1,19 @@
+// Proposed Sentinel query: validate actual tenant audit schema and role labels.
+// Do not suppress by actor alone; reconcile against approved change records.
+AuditLogs
+| where TimeGenerated > ago(1d)
+| where OperationName =~ "Add member to role" and Result =~ "success"
+| mv-expand TargetResources
+| extend TargetId = tostring(TargetResources.id), TargetName = tostring(TargetResources.userPrincipalName)
+| mv-expand Property = TargetResources.modifiedProperties
+| where tostring(Property.displayName) =~ "Role.DisplayName"
+| where tostring(Property.newValue) contains "Global Administrator"
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| project TimeGenerated, Id, Actor, TargetId, TargetName, CorrelationId
+// Pivot on confirmed target object ID, not IP alone:
+;
+// Run separately, replacing the placeholder with the confirmed target ID.
+SigninLogs
+| where TimeGenerated > ago(1d)
+| where UserId == "REPLACE_WITH_TARGET_OBJECT_ID" and ResultType == "0"
+| project TimeGenerated, UserId, IPAddress, AppDisplayName, ConditionalAccessStatus, CorrelationId
