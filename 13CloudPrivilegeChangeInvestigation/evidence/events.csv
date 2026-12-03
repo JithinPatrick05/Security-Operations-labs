@@ -1,0 +1,9 @@
+time,id,operation,actor,target,role,result,ip,ticket
+2026-12-04T00:01:00Z,role-01,Add member to role,svc-release,ops-build,Global Administrator,success,198.51.100.21,
+2026-12-04T00:02:00Z,auth-01,Sign-in,ops-build,,,success,198.51.100.21,
+2026-12-04T00:04:00Z,role-02,Add member to role,admin-pim,helpdesk-a,User Administrator,success,192.0.2.10,CHG-104
+2026-12-04T00:05:00Z,role-03,Add member to role,svc-release,ops-test,Global Administrator,failure,198.51.100.21,
+2026-12-04T00:06:00Z,role-04,Add member to role,admin-pim,backup-a,Global Administrator,success,192.0.2.10,CHG-105
+2026-12-04T00:08:00Z,role-05,Remove member from role,admin-pim,backup-a,Global Administrator,success,192.0.2.10,CHG-105
+2026-12-04T00:09:00Z,role-06,Add member to role,svc-release,ops-build,Global Administrator,success,198.51.100.21,
+2026-12-04T00:10:00Z,auth-02,Sign-in,helpdesk-a,,,success,192.0.2.10,
