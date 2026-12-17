@@ -1,0 +1,17 @@
+// Proposed Sentinel workspace query; not executed. Replace lab inventory with authoritative watchlist.
+// Run every 5 minutes; tune thresholds to expected event volume. Normalize host identifiers.
+let inventory=datatable(Host:string)["fin01","ops02","ops03","ops04"];
+let hb=Heartbeat | where TimeGenerated > ago(1d)
+| extend Host=tolower(Computer) | summarize LastHeartbeat=max(TimeGenerated) by Host;
+let sec=SecurityEvent | where TimeGenerated > ago(1d)
+| extend Host=tolower(Computer), Arrived=ingestion_time()
+| summarize LastSecurity=max(TimeGenerated), LastArrival=max(Arrived),
+  LastClear=maxif(TimeGenerated,EventID==1102) by Host;
+inventory | join kind=leftouter hb on Host | join kind=leftouter sec on Host
+| extend SecurityGap=isnull(LastSecurity) or LastSecurity <= ago(10m),
+  HeartbeatFresh=isnotnull(LastHeartbeat) and LastHeartbeat > ago(5m)
+| where SecurityGap
+| extend Priority=case(isnotnull(LastClear) and LastClear >= ago(1h),"High",HeartbeatFresh,"Medium - selective gap","Medium - host/collector gap")
+| project Host, LastHeartbeat, LastSecurity, LastArrival, LastClear, Priority
+// Separate delay pivot: compare ingestion_time() with TimeGenerated per event.
+// Validate FQDN mapping, DCR scope, maintenance and ingestion_time availability before enabling alerts.
