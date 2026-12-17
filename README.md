@@ -42,6 +42,8 @@ I have hands-on blue-team capability across Microsoft Sentinel, KQL, Sysmon, Win
 | [DNS Beaconing and Suspicious Outbound Connections](./12DNSBeaconingInvestigation/) | DNS timing, process attribution, firewall correlation and false positive review | Python, Defender XDR hunting KQL, Wireshark filters |
 | [Cloud Privilege Change Investigation](./13CloudPrivilegeChangeInvestigation/) | Unexpected Global Administrator grants, scoped approval checks and sign-in correlation | Entra ID, Sentinel KQL, Python |
 
+| [SIEM Telemetry Loss and Detection Coverage](./14SIEMTelemetryLossInvestigation/) | Windows audit gaps, delayed ingestion, maintenance and escalation | Sentinel KQL, Node.js |
+
 ### Investigation Progression
 
 The projects are designed to show the same type of activity from different analyst perspectives:
