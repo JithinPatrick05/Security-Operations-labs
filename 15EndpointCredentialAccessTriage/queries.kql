@@ -1,0 +1,27 @@
+// Proposed Microsoft Sentinel query. Validate table names and field mappings in your tenant.
+Sysmon
+| where EventID == 10
+| where TargetImage endswith "\\lsass.exe"
+| extend Process = tostring(Image), Parent = tostring(ParentImage)
+| project TimeGenerated, Computer, User, Process, ProcessId, Parent, GrantedAccess, CallTrace
+| order by TimeGenerated desc
+
+// Proposed Defender XDR Advanced Hunting query; not executed against a live tenant.
+DeviceEvents
+| where ActionType == "OpenProcessApiCall"
+| where FileName !in~ ("MsMpEng.exe", "securityhealthservice.exe")
+| where AdditionalFields has "lsass.exe"
+| project Timestamp, DeviceName, AccountName, FileName, SHA1, ProcessCommandLine, AdditionalFields
+| order by Timestamp desc
+
+// Correlate Sysmon process creation and access using ProcessGuid when available.
+let Access = Sysmon
+| where EventID == 10 and TargetImage endswith "\\lsass.exe"
+| project Computer, ProcessGuid, AccessTime=TimeGenerated, Image, GrantedAccess;
+let Starts = Sysmon
+| where EventID == 1
+| project Computer, ProcessGuid, StartTime=TimeGenerated, CommandLine, ParentImage, User;
+Access
+| join kind=leftouter Starts on Computer, ProcessGuid
+| where AccessTime between (StartTime .. StartTime + 5m)
+| project StartTime, AccessTime, Computer, User, Image, ParentImage, CommandLine, GrantedAccess
