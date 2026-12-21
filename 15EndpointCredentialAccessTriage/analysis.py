@@ -6,6 +6,9 @@ from pathlib import Path
 
 DATA = Path(__file__).parent / "evidence" / "events.csv"
 
+def proc_hash(events):
+    return next((e["sha256"] for e in events if e["event_source"] == "Sysmon" and e["event_id"] == "10"), "")
+
 def main():
     with DATA.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -20,7 +23,7 @@ def main():
             continue
         starts = [e for e in events if e["event_source"] == "Sysmon" and e["event_id"] == "1"]
         detections = [e for e in events if e["event_source"] == "Defender" and e["event_id"] == "1116"]
-        remediations = [e for e in events if e["event_source"] == "Defender" and e["event_id"] == "1117"]
+        remediations = [e for e in rows if e["event_source"] == "Defender" and e["event_id"] == "1117" and e["host"] == events[0]["host"] and e["sha256"] == proc_hash(events)]
         proc = access[0]
         candidate = proc["signature_status"] != "Microsoft-signed" and bool(detections)
         chains.append((proc["host"], proc["process_name"], candidate, len(starts), len(detections), len(remediations)))
