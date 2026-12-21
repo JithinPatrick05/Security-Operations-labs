@@ -43,6 +43,7 @@ I have hands-on blue-team capability across Microsoft Sentinel, KQL, Sysmon, Win
 | [Cloud Privilege Change Investigation](./13CloudPrivilegeChangeInvestigation/) | Unexpected Global Administrator grants, scoped approval checks and sign-in correlation | Entra ID, Sentinel KQL, Python |
 
 | [SIEM Telemetry Loss and Detection Coverage](./14SIEMTelemetryLossInvestigation/) | Windows audit gaps, delayed ingestion, maintenance and escalation | Sentinel KQL, Node.js |
+| [Endpoint Credential Access Triage](./15EndpointCredentialAccessTriage/) | LSASS process access, Defender alert validation, false-positive review and Tier 1 escalation | Sysmon, Microsoft Defender, Python, Sentinel KQL |
 
 ### Investigation Progression
 
