@@ -44,6 +44,7 @@ I have hands-on blue-team capability across Microsoft Sentinel, KQL, Sysmon, Win
 
 | [SIEM Telemetry Loss and Detection Coverage](./14SIEMTelemetryLossInvestigation/) | Windows audit gaps, delayed ingestion, maintenance and escalation | Sentinel KQL, Node.js |
 | [Endpoint Credential Access Triage](./15EndpointCredentialAccessTriage/) | LSASS process access, Defender alert validation, false-positive review and Tier 1 escalation | Sysmon, Microsoft Defender, Python, Sentinel KQL |
+| [Linux SSH Authentication Triage](./16LinuxSSHAuthenticationTriage/) | Linux SSH password guessing, success-after-failure correlation, service-account false-positive checks and Tier 1 handover | Linux auth.log, Python, Sentinel KQL |
 
 ### Investigation Progression
 
