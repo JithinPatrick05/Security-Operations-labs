@@ -18,7 +18,7 @@ def analyse(path):
             if hit: events.append({**d,**hit.groupdict(),"kind":kind}); break
     failures=Counter((e["host"],e["ip"]) for e in events if e["kind"]=="failed")
     successes={(e["host"],e["ip"],e["user"]) for e in events if e["kind"]=="accepted"}
-    candidates=sorted((h,ip,n,sorted(u for sh,si,u in successes if sh==h and si==ip)) for (h,ip),n in failures.items() if n>=5)
+    candidates=sorted((h,ip,n,sorted(u for sh,si,u in successes if sh==h and si==ip)) for (h,ip),n in failures.items() if n>=4)
     return events,candidates
 if __name__=="__main__":
     events,candidates=analyse(Path(__file__).parent/"evidence/auth.log")
