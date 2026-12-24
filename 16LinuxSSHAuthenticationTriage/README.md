@@ -18,7 +18,7 @@ The fixture contains **30 SSH authentication events: 29 failures and one accepte
 | app-02 | Twenty failed root-password attempts; no success in fixture | Medium: sustained guessing signal |
 | app-03 | Five failures for svc-backup | Low/Medium pending backup automation check |
 
-Five failures is a lab threshold, not a universal production setting. The app-01 success does not prove a guessed password or malicious session.
+Four failures is a lab threshold, not a universal production setting. The app-01 success does not prove a guessed password or malicious session.
 
 ## Reproduction
 
