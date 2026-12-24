@@ -1,0 +1,32 @@
+# CONTROLLED LAB FIXTURE — fictional records, UTC; assessment 2026-12-25 00:00–00:20
+Dec 25 00:03:01 app-01 sshd[4101]: Failed password for invalid user deploy from 198.51.100.77 port 51101 ssh2
+Dec 25 00:03:09 app-01 sshd[4102]: Failed password for invalid user admin from 198.51.100.77 port 51102 ssh2
+Dec 25 00:03:17 app-01 sshd[4103]: Failed password for analyst from 198.51.100.77 port 51103 ssh2
+Dec 25 00:03:26 app-01 sshd[4104]: Failed password for analyst from 198.51.100.77 port 51104 ssh2
+Dec 25 00:03:34 app-01 sshd[4105]: Accepted password for analyst from 198.51.100.77 port 51105 ssh2
+Dec 25 00:04:02 app-01 sudo[4110]: analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/id
+Dec 25 00:07:01 app-02 sshd[5201]: Failed password for root from 192.0.2.80 port 52001 ssh2
+Dec 25 00:07:05 app-02 sshd[5202]: Failed password for root from 192.0.2.80 port 52002 ssh2
+Dec 25 00:07:09 app-02 sshd[5203]: Failed password for root from 192.0.2.80 port 52003 ssh2
+Dec 25 00:07:13 app-02 sshd[5204]: Failed password for root from 192.0.2.80 port 52004 ssh2
+Dec 25 00:07:17 app-02 sshd[5205]: Failed password for root from 192.0.2.80 port 52005 ssh2
+Dec 25 00:07:21 app-02 sshd[5206]: Failed password for root from 192.0.2.80 port 52006 ssh2
+Dec 25 00:07:25 app-02 sshd[5207]: Failed password for root from 192.0.2.80 port 52007 ssh2
+Dec 25 00:07:29 app-02 sshd[5208]: Failed password for root from 192.0.2.80 port 52008 ssh2
+Dec 25 00:07:33 app-02 sshd[5209]: Failed password for root from 192.0.2.80 port 52009 ssh2
+Dec 25 00:07:37 app-02 sshd[5210]: Failed password for root from 192.0.2.80 port 52010 ssh2
+Dec 25 00:07:41 app-02 sshd[5211]: Failed password for root from 192.0.2.80 port 52011 ssh2
+Dec 25 00:07:45 app-02 sshd[5212]: Failed password for root from 192.0.2.80 port 52012 ssh2
+Dec 25 00:07:49 app-02 sshd[5213]: Failed password for root from 192.0.2.80 port 52013 ssh2
+Dec 25 00:07:53 app-02 sshd[5214]: Failed password for root from 192.0.2.80 port 52014 ssh2
+Dec 25 00:07:57 app-02 sshd[5215]: Failed password for root from 192.0.2.80 port 52015 ssh2
+Dec 25 00:08:01 app-02 sshd[5216]: Failed password for root from 192.0.2.80 port 52016 ssh2
+Dec 25 00:08:05 app-02 sshd[5217]: Failed password for root from 192.0.2.80 port 52017 ssh2
+Dec 25 00:08:09 app-02 sshd[5218]: Failed password for root from 192.0.2.80 port 52018 ssh2
+Dec 25 00:08:13 app-02 sshd[5219]: Failed password for root from 192.0.2.80 port 52019 ssh2
+Dec 25 00:08:17 app-02 sshd[5220]: Failed password for root from 192.0.2.80 port 52020 ssh2
+Dec 25 00:12:01 app-03 sshd[6301]: Failed password for svc-backup from 203.0.113.25 port 53001 ssh2
+Dec 25 00:12:04 app-03 sshd[6302]: Failed password for svc-backup from 203.0.113.25 port 53002 ssh2
+Dec 25 00:12:07 app-03 sshd[6303]: Failed password for svc-backup from 203.0.113.25 port 53003 ssh2
+Dec 25 00:12:10 app-03 sshd[6304]: Failed password for svc-backup from 203.0.113.25 port 53004 ssh2
+Dec 25 00:12:13 app-03 sshd[6305]: Failed password for svc-backup from 203.0.113.25 port 53005 ssh2
