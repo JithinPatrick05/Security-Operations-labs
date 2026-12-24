@@ -8,7 +8,7 @@ Syslog
 | summarize Failures=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated),
             Users=make_set(TargetUser,20), Hosts=make_set(Computer,20)
   by SourceIP, bin(TimeGenerated,5m)
-| where Failures >= 5
+| where Failures >= 4
 | order by Failures desc
 
 // Contextual pivot: accepted SSH login from a source with repeated failures.
@@ -16,7 +16,7 @@ let failedSources=Syslog
 | where TimeGenerated > ago(1h) and ProcessName =~ "sshd" and SyslogMessage has "Failed password"
 | extend SourceIP=extract(@"from ([0-9.]+)",1,SyslogMessage)
 | summarize Failures=count() by SourceIP
-| where Failures >= 5;
+| where Failures >= 4;
 Syslog
 | where TimeGenerated > ago(1h) and ProcessName =~ "sshd" and SyslogMessage has "Accepted password"
 | extend SourceIP=extract(@"from ([0-9.]+)",1,SyslogMessage),
