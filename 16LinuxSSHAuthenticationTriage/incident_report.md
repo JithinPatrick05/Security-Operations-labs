@@ -10,7 +10,7 @@ The fixture contains 30 SSH authentication events: 29 failures and one accepted 
 - **app-02:** twenty failed root-password attempts; no accepted login in the supplied window. Medium priority.
 - **app-03:** five failures for `svc-backup`. Check approved backup automation and credential drift before assigning malicious intent.
 
-The offline parser identifies three host/source pairs meeting the five-failure lab threshold and correlates the app-01 success. The threshold is not a production baseline.
+The offline parser identifies three host/source pairs meeting the four-failure lab threshold and correlates the app-01 success. The threshold is not a production baseline.
 
 ## Severity and false-positive checks
 
